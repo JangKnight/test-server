@@ -22,11 +22,9 @@ services:
     restart: always
     expose:
       - "4444"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
     depends_on:
       - server
+
 
   server:
     env_file:
@@ -37,8 +35,6 @@ services:
     restart: always
     expose:
       - "4000"
-    volumes:
-      - .:/app
     depends_on:
       db:
         condition: service_healthy
